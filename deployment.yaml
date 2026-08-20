@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: broken-app-deployment
+  labels:
+    app: billing-service
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: billing-service
+  template:
+    metadata:
+      labels:
+        app: billing-service
+    spec:
+      containers:
+	- name: billing-api       
+          image: nginx:latest
+          ports:
+            - containerPort: 80
+          env:
+            - name: DATABASE_URL
+              value: mysql://user:pass@db:3306/db  
+            - name: ENVIRONMENT
+            	value: production                 
+          resources:
+            requests:
+              memory: "64Mi"
+              cpu: "250m"
+            limits:
+              memory: "128Mi"
+              memory: "256Mi"                       
